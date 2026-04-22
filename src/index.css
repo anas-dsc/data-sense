@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  body {
+    @apply min-h-screen m-0 font-sans text-ds-text bg-ds-bgFrom;
+  }
+
+  /* Chrome / Edge autofill — keep dark UI (DataSense forms) */
+  input.ds-input-autofill:-webkit-autofill,
+  input.ds-input-autofill:-webkit-autofill:hover,
+  input.ds-input-autofill:-webkit-autofill:focus,
+  input.ds-input-autofill:-webkit-autofill:active,
+  textarea.ds-input-autofill:-webkit-autofill,
+  textarea.ds-input-autofill:-webkit-autofill:hover,
+  textarea.ds-input-autofill:-webkit-autofill:focus,
+  textarea.ds-input-autofill:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #132f5c inset !important;
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #ffffff;
+    transition: background-color 9999s ease-in-out 0s;
+  }
+}

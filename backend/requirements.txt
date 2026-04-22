@@ -1,0 +1,9 @@
+flask
+flask-cors
+flask-sqlalchemy
+bcrypt
+sqlalchemy
+pandas
+psycopg2-binary
+pymysql
+pyodbc
