@@ -32,9 +32,15 @@ type ApiErrorBody = {
 export function getApiBaseUrl(): string {
   const raw = import.meta.env.VITE_API_URL;
   const trimmed = typeof raw === "string" ? raw.trim() : "";
+
+  // إذا فيه ENV → استخدمه
   if (trimmed) return trimmed.replace(/\/$/, "");
+
+  // في التطوير فقط
   if (import.meta.env.DEV) return "";
-  return "http://127.0.0.1:5000";
+
+  // ❗ في الإنتاج لا تستخدم localhost
+  throw new Error("VITE_API_URL is not set in production");
 }
 
 function joinUrl(path: string): string {
